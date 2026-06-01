@@ -10,5 +10,7 @@ These PNGs are layered behind the shark by CSS and can be replaced independently
 - seaweed-left.png
 - seaweed-right.png
 - bubbles.png
+- fish-silhouettes.png
+- sea-details.png
 
 Keep them lightweight for mobile/Netlify performance. Transparent PNGs are preferred for everything except the ocean background.

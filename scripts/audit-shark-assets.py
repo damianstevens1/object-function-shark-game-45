@@ -20,6 +20,8 @@ REQUIRED_STAGE_ASSETS = [
     "seaweed-left.png",
     "seaweed-right.png",
     "bubbles.png",
+    "fish-silhouettes.png",
+    "sea-details.png",
 ]
 
 

@@ -440,11 +440,28 @@ p {
   animation: bubbleDrift 7s ease-in-out infinite;
 }
 
+.fish-silhouettes {
+  z-index: 2;
+  background-image: url("/assets/images/stage/fish-silhouettes.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.8;
+  animation: fishDrift 9s ease-in-out infinite;
+}
+
 .sea-floor {
   z-index: 3;
   background-image: url("/assets/images/stage/sea-floor.png");
   background-size: cover;
   background-position: center bottom;
+}
+
+.sea-details {
+  z-index: 5;
+  background-image: url("/assets/images/stage/sea-details.png");
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.92;
 }
 
 .coral-left,
@@ -690,6 +707,26 @@ p {
   }
   50% {
     transform: translate(-50%, -50%) translateY(-7px) rotate(0.5deg);
+  }
+}
+
+@keyframes bubbleDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes fishDrift {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(5px);
   }
 }
 

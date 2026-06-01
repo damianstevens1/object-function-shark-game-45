@@ -125,7 +125,7 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
       setFeedingShark(false);
       setSnackIndex((current) => (current + 1) % sharkSnacks.length);
     }, 1400);
-    const praiseResult = await playAudioOrSpeak("/assets/audio/praise-great-job.mp3", "Great job!", { delayMs: 260 });
+    const praiseResult = await playAudioOrSpeak("/assets/audio/praise-great-job.mp3", "Great job! You did it!", { delayMs: 260 });
     if (praiseResult === "cancelled") {
       return;
     }

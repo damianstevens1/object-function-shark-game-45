@@ -9,7 +9,7 @@ type SharkProps = {
 };
 
 const FRAME_COUNT = 4;
-const IDLE_FRAMES = [0, 1, 2, 3];
+const IDLE_FRAMES = [4];
 const BLINK_FRAMES = [4, 5, 4];
 const FEEDING_FRAMES = [6, 7, 6, 8, 9, 8, 10, 11, 12, 13];
 const CELEBRATE_FRAMES = [10, 11, 12, 13];
@@ -37,11 +37,11 @@ export function Shark({
       return { frames: FEEDING_FRAMES, intervalMs: 118, loop: false };
     }
 
-    if (mood === "celebrate" || mood === "happy") {
+    if (mood === "celebrate") {
       return { frames: CELEBRATE_FRAMES, intervalMs: 145, loop: true };
     }
 
-    return { frames: IDLE_FRAMES, intervalMs: 230, loop: true };
+    return { frames: IDLE_FRAMES, intervalMs: 520, loop: true };
   }, [feeding, mood]);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export function Shark({
     setFrame(sequence.frames[0]);
 
     const timer = window.setInterval(() => {
-      if (!feeding && mood === "idle" && idleCycle > 0 && idleCycle % 18 === 0) {
+      if (!feeding && mood === "idle" && idleCycle > 0 && idleCycle % 12 === 0) {
         const blinkFrame = BLINK_FRAMES[index % BLINK_FRAMES.length];
         setFrame(blinkFrame);
         index += 1;
@@ -84,8 +84,10 @@ export function Shark({
     <div className={`shark-scene shark-${mood} ${feeding ? "shark-feeding" : ""}`}>
       <div className="shark-stage-layer ocean-background" aria-hidden="true" />
       <div className="shark-stage-layer light-rays" aria-hidden="true" />
+      <div className="shark-stage-layer fish-silhouettes" aria-hidden="true" />
       <div className="shark-stage-layer bubbles-layer" aria-hidden="true" />
       <div className="shark-stage-layer sea-floor" aria-hidden="true" />
+      <div className="shark-stage-layer sea-details" aria-hidden="true" />
       <div className="shark-stage-layer coral-left" aria-hidden="true" />
       <div className="shark-stage-layer coral-right" aria-hidden="true" />
       <div className="shark-stage-layer seaweed-left" aria-hidden="true" />

@@ -7,9 +7,9 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "public" / "assets" / "audio"
-VOICE = "en-US-AndrewNeural"
-RATE = "-20%"
-PITCH = "-3Hz"
+VOICE = "en-US-BrianNeural"
+RATE = "-10%"
+PITCH = "+1Hz"
 FORCE = "--force" in sys.argv
 
 SPOKEN_OVERRIDES = {
@@ -17,7 +17,7 @@ SPOKEN_OVERRIDES = {
 }
 
 ITEMS = [
-    ("praise-great-job", "Great job!"),
+    ("praise-great-job", "Great job! You did it!"),
     ("q01", "What do we use to clean the floors?"),
     ("a01", "We use a vacuum to clean the floors."),
     ("q02", "What do we use to sweep the floor?"),
