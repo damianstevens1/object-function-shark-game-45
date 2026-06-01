@@ -10,6 +10,7 @@
     "serve:dist": "node scripts/serve-dist.mjs",
     "generate:audio": "python scripts/generate-game-audio.py",
     "audit:audio": "python scripts/audit-audio.py",
+    "audit:shark": "python scripts/audit-shark-assets.py",
     "generate:video:sample": "tsx scripts/generate-reward-videos.ts --only vacuum --force",
     "generate:video:sample:publish": "tsx scripts/generate-reward-videos.ts --only vacuum --force --publish",
     "generate:videos": "tsx scripts/generate-reward-videos.ts",
