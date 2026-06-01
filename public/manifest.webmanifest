@@ -1,0 +1,9 @@
+{
+  "name": "Object Function Shark Game",
+  "short_name": "Shark Game",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#62c7e8",
+  "theme_color": "#62c7e8",
+  "start_url": "/?autoplay=1"
+}

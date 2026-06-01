@@ -1,0 +1,34 @@
+{
+  "name": "object-function-shark-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "generate:audio": "python scripts/generate-game-audio.py",
+    "audit:audio": "python scripts/audit-audio.py",
+    "generate:video:sample": "tsx scripts/generate-reward-videos.ts --only vacuum --force",
+    "generate:video:sample:publish": "tsx scripts/generate-reward-videos.ts --only vacuum --force --publish",
+    "generate:videos": "tsx scripts/generate-reward-videos.ts",
+    "generate:videos:force": "tsx scripts/generate-reward-videos.ts --force",
+    "generate:videos:publish": "tsx scripts/generate-reward-videos.ts --publish",
+    "zip:netlify": "python scripts/build-netlify-zip.py"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

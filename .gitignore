@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.netlify/
+.env
+*.local
+public/assets/videos/*.tmp
+
+# Local/generated artifacts
+*.zip
+*.log
+*.pid
+tmp/
+chrome-qa-profile*/
+.DS_Store
+Thumbs.db
