@@ -7,9 +7,9 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "public" / "assets" / "audio"
-VOICE = "en-US-BrianNeural"
-RATE = "-10%"
-PITCH = "+1Hz"
+VOICE = "en-US-AvaNeural"
+RATE = "-16%"
+PITCH = "+3Hz"
 FORCE = "--force" in sys.argv
 
 SPOKEN_OVERRIDES = {

@@ -9,9 +9,9 @@ type SharkProps = {
 };
 
 const FRAME_COUNT = 4;
-const IDLE_FRAMES = [4];
+const IDLE_FRAMES = [0, 1, 2, 3];
 const BLINK_FRAMES = [4, 5, 4];
-const FEEDING_FRAMES = [6, 7, 6, 8, 9, 8, 10, 11, 12, 13];
+const FEEDING_FRAMES = [0, 6, 7, 8, 9, 8, 6, 10, 11, 12, 13];
 const CELEBRATE_FRAMES = [10, 11, 12, 13];
 
 function getFramePosition(frame: number) {
@@ -34,7 +34,7 @@ export function Shark({
 
   const sequence = useMemo(() => {
     if (feeding) {
-      return { frames: FEEDING_FRAMES, intervalMs: 118, loop: false };
+      return { frames: FEEDING_FRAMES, intervalMs: 98, loop: false };
     }
 
     if (mood === "celebrate") {

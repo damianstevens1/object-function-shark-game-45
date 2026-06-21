@@ -23,7 +23,7 @@ const option = (id: string, label: string = id.replace(/-/g, " ")): AnswerOption
   imageSrc: image(id)
 });
 
-export const questions: Question[] = [
+const allQuestions: Question[] = [
   {
     id: "q01",
     question: "What do we use to clean the floors?",
@@ -520,3 +520,15 @@ export const questions: Question[] = [
     videoAction: "a straw being placed into a cup"
   }
 ];
+
+const alligatorDemoQuestionIds = ["q07", "q08", "q12", "q13", "q14", "q15", "q19", "q23", "q05", "q02"];
+
+export const questions: Question[] = alligatorDemoQuestionIds.map((id) => {
+  const question = allQuestions.find((item) => item.id === id);
+  if (!question) {
+    throw new Error(`Missing alligator demo question ${id}`);
+  }
+  return question;
+});
+
+export const fullQuestionCount = allQuestions.length;

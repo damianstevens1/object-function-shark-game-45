@@ -167,10 +167,11 @@ p {
 .game-screen {
   height: 100dvh;
   display: grid;
-  grid-template-rows: 46px minmax(72px, auto) 56px minmax(116px, 18dvh) 1fr;
+  grid-template-rows: 46px minmax(72px, auto) 56px minmax(146px, 23dvh) 1fr;
   gap: 8px;
   overflow: hidden;
 }
+
 
 .game-header {
   display: flex;
@@ -289,6 +290,11 @@ p {
   overflow: hidden;
 }
 
+
+
+
+
+
 .answer-card {
   position: relative;
   min-width: 0;
@@ -395,10 +401,10 @@ p {
 .shark-scene {
   position: relative;
   height: 100%;
-  width: min(100%, 380px);
-  min-height: 118px;
+  width: min(100%, 430px);
+  min-height: 142px;
   max-height: 100%;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 8.4;
   overflow: hidden;
   border-radius: 22px;
   background: #19add8;
@@ -496,14 +502,14 @@ p {
 .shark-wrap {
   position: absolute;
   z-index: 6;
-  left: 50%;
-  top: 49%;
-  width: min(66vw, 238px);
+  left: 49%;
+  top: 50%;
+  width: clamp(176px, 54vw, 252px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   transform-origin: center;
   filter: drop-shadow(0 18px 18px rgba(14, 61, 84, 0.22));
-  animation: sharkFloat 3.8s ease-in-out infinite;
+  animation: sharkFloat 4.4s ease-in-out infinite;
 }
 
 .shark-sprite {
@@ -527,13 +533,13 @@ p {
 }
 
 .shark-feeding .shark-wrap {
-  animation: sharkBiteBody 1320ms cubic-bezier(0.18, 0.86, 0.2, 1) 1;
+  animation: sharkBiteBody 1120ms cubic-bezier(0.18, 0.86, 0.2, 1) 1;
 }
 
 .shark-treat {
   position: absolute;
-  left: 67%;
-  top: 57%;
+  left: 69%;
+  top: 56%;
   z-index: 3;
   width: clamp(44px, 14vw, 56px);
   height: clamp(44px, 14vw, 56px);
@@ -544,13 +550,13 @@ p {
   padding: 0;
   object-fit: contain;
   filter: drop-shadow(0 8px 8px rgba(14, 61, 84, 0.18));
-  animation: snackIntoMouth 1260ms cubic-bezier(0.18, 0.86, 0.2, 1) forwards;
+  animation: snackIntoMouth 1080ms cubic-bezier(0.18, 0.86, 0.2, 1) forwards;
 }
 
 .shark-bite-piece {
   position: absolute;
-  left: 67%;
-  top: 57%;
+  left: 69%;
+  top: 56%;
   z-index: 6;
   width: 9px;
   height: 9px;
@@ -558,7 +564,7 @@ p {
   background: #ffd45e;
   opacity: 0;
   box-shadow: 0 2px 4px rgba(14, 61, 84, 0.18);
-  animation: bitePiece 620ms ease-out 830ms forwards;
+  animation: bitePiece 620ms ease-out 620ms forwards;
 }
 
 .bite-piece-two {
@@ -567,7 +573,7 @@ p {
   width: 7px;
   height: 7px;
   background: #ff9f55;
-  animation-delay: 890ms;
+  animation-delay: 700ms;
 }
 
 .bite-piece-three {
@@ -576,13 +582,13 @@ p {
   width: 6px;
   height: 6px;
   background: #fff1a6;
-  animation-delay: 940ms;
+  animation-delay: 760ms;
 }
 
 .shark-bite-ring {
   position: absolute;
-  left: calc(67% - 24px);
-  top: calc(57% - 24px);
+  left: calc(69% - 24px);
+  top: calc(56% - 24px);
   z-index: 4;
   width: 48px;
   height: 48px;
@@ -590,7 +596,7 @@ p {
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  animation: bitePop 780ms ease-out 560ms forwards;
+  animation: bitePop 720ms ease-out 500ms forwards;
 }
 
 .shark-giggle-dot {
@@ -602,7 +608,7 @@ p {
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
-  animation: giggleDot 820ms ease-out 980ms forwards;
+  animation: giggleDot 820ms ease-out 820ms forwards;
   opacity: 0;
 }
 
@@ -701,12 +707,20 @@ p {
 }
 
 @keyframes sharkFloat {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateY(0) rotate(-0.5deg);
+  0% {
+    transform: translate(-50%, -50%) translateX(-16px) translateY(4px) rotate(-2deg) scale(1);
+  }
+  28% {
+    transform: translate(-50%, -50%) translateX(4px) translateY(-8px) rotate(1deg) scale(1.015);
   }
   50% {
-    transform: translate(-50%, -50%) translateY(-7px) rotate(0.5deg);
+    transform: translate(-50%, -50%) translateX(17px) translateY(-2px) rotate(2deg) scale(1);
+  }
+  78% {
+    transform: translate(-50%, -50%) translateX(-2px) translateY(7px) rotate(-1deg) scale(1.01);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateX(-16px) translateY(4px) rotate(-2deg) scale(1);
   }
 }
 
@@ -745,25 +759,25 @@ p {
 
 @keyframes sharkBiteBody {
   0% {
-    transform: translate(-50%, -50%) translateX(0) translateY(0) rotate(-0.5deg) scale(1);
+    transform: translate(-50%, -50%) translateX(-12px) translateY(2px) rotate(-2deg) scale(1);
   }
-  26% {
-    transform: translate(-50%, -50%) translateX(6px) translateY(-2px) rotate(0.5deg) scale(1.025);
+  18% {
+    transform: translate(-50%, -50%) translateX(-3px) translateY(-7px) rotate(0.5deg) scale(1.04);
   }
-  45% {
-    transform: translate(-50%, -50%) translateX(13px) translateY(0) rotate(1deg) scale(1.07);
+  34% {
+    transform: translate(-50%, -50%) translateX(27px) translateY(-3px) rotate(2.5deg) scale(1.12);
   }
-  58% {
-    transform: translate(-50%, -50%) translateX(7px) translateY(1px) rotate(-1deg) scale(1.03);
+  48% {
+    transform: translate(-50%, -50%) translateX(8px) translateY(1px) rotate(-1deg) scale(1.04);
   }
-  72% {
-    transform: translate(-50%, -50%) translateX(12px) translateY(0) rotate(1deg) scale(1.06);
+  62% {
+    transform: translate(-50%, -50%) translateX(23px) translateY(-1px) rotate(2deg) scale(1.1);
   }
-  86% {
-    transform: translate(-50%, -50%) translateX(5px) translateY(1px) rotate(-0.5deg) scale(1.025);
+  78% {
+    transform: translate(-50%, -50%) translateX(3px) translateY(4px) rotate(-1deg) scale(1.03);
   }
   100% {
-    transform: translate(-50%, -50%) translateX(0) translateY(0) rotate(-0.5deg) scale(1);
+    transform: translate(-50%, -50%) translateX(-12px) translateY(2px) rotate(-2deg) scale(1);
   }
 }
 
@@ -831,26 +845,26 @@ p {
 
 @keyframes snackIntoMouth {
   0% {
-    transform: translate(104px, -6px) scale(1.08) rotate(10deg);
+    transform: translate(126px, -12px) scale(1.1) rotate(10deg);
     opacity: 0;
   }
   12% {
-    transform: translate(82px, -4px) scale(1) rotate(6deg);
+    transform: translate(92px, -9px) scale(1) rotate(6deg);
     opacity: 1;
   }
-  31% {
-    transform: translate(38px, -1px) scale(0.92) rotate(-4deg);
+  34% {
+    transform: translate(38px, -2px) scale(0.92) rotate(-4deg);
     opacity: 1;
   }
-  43% {
+  48% {
     transform: translate(10px, 0) scale(0.7) rotate(-13deg);
     opacity: 1;
   }
-  55% {
+  62% {
     transform: translate(0, 0) scale(0.44) rotate(-18deg);
     opacity: 0.9;
   }
-  70% {
+  76% {
     transform: translate(0, 0) scale(0.18) rotate(-24deg);
     opacity: 0.28;
   }
@@ -928,9 +942,13 @@ p {
     gap: 6px;
   }
 
+
   .question-zone h1 {
     font-size: clamp(1.32rem, 6.2vw, 2.1rem);
   }
+
+
+
 
   .answer-card {
     padding: 6px;
@@ -953,6 +971,7 @@ p {
     padding-left: 18px;
     padding-right: 18px;
   }
+
 
   .answers-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

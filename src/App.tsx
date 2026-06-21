@@ -3,19 +3,19 @@ import { EndScreen } from "./components/EndScreen";
 import { GameScreen } from "./components/GameScreen";
 import { StartScreen } from "./components/StartScreen";
 import { questions } from "./data/questions";
+import { unlockAudioPlayback } from "./utils/audio";
 import { requestPortraitLock } from "./utils/orientation";
 
 type GameState = "start" | "playing" | "finished";
 
 export default function App() {
-  const [state, setState] = useState<GameState>(() =>
-    new URLSearchParams(window.location.search).get("autoplay") === "1" ? "playing" : "start"
-  );
+  const [state, setState] = useState<GameState>("start");
   const [sessionKey, setSessionKey] = useState(0);
   const [stars, setStars] = useState(0);
 
   const startGame = () => {
     requestPortraitLock();
+    void unlockAudioPlayback().catch(() => undefined);
     setStars(0);
     setSessionKey((key) => key + 1);
     setState("playing");

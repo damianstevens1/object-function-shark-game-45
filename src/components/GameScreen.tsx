@@ -1,7 +1,13 @@
 import { ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AnswerOption, Question } from "../data/questions";
-import { playAudioOrSpeak, playSharkTreatSound, playSuccessSound, playTryAgainSound, stopSpokenAudio } from "../utils/audio";
+import {
+  playAudioOrSpeak,
+  playSharkBiteSound,
+  playTryAgainSound,
+  preloadSharkBiteSound,
+  stopSpokenAudio
+} from "../utils/audio";
 import { requestPortraitLock } from "../utils/orientation";
 import { shuffle } from "../utils/shuffle";
 import { AnswerCard } from "./AnswerCard";
@@ -20,6 +26,10 @@ const sharkSnacks = [
   { id: "watermelon", label: "watermelon" }
 ];
 
+function wait(ms: number) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
 type GameScreenProps = {
   questions: Question[];
   onFinish: (stars: number) => void;
@@ -30,6 +40,7 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [wrongId, setWrongId] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
+  const [promptSpeaking, setPromptSpeaking] = useState(true);
   const [celebrating, setCelebrating] = useState(false);
   const [feedingShark, setFeedingShark] = useState(false);
   const [snackIndex, setSnackIndex] = useState(0);
@@ -37,6 +48,9 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const [shuffleKey, setShuffleKey] = useState(0);
   const advanceTimer = useRef<number | null>(null);
+  const promptRepeatTimer = useRef<number | null>(null);
+  const promptRunRef = useRef(0);
+  const answeredRef = useRef(false);
   const treatTimer = useRef<number | null>(null);
   const starsRef = useRef(0);
 
@@ -46,6 +60,7 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
     [index, question, shuffleKey]
   );
   const sharkSnack = sharkSnacks[snackIndex];
+  const inputLocked = locked || promptSpeaking;
 
   const clearAdvanceTimer = () => {
     if (advanceTimer.current) {
@@ -61,28 +76,68 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
     }
   };
 
+  const clearPromptRepeatTimer = () => {
+    if (promptRepeatTimer.current) {
+      window.clearTimeout(promptRepeatTimer.current);
+      promptRepeatTimer.current = null;
+    }
+  };
+
+  const playQuestionPrompt = async (delayMs = 0) => {
+    const run = ++promptRunRef.current;
+    clearPromptRepeatTimer();
+    setPromptSpeaking(true);
+
+    const startedAt = Date.now();
+    await playAudioOrSpeak(question.questionAudioSrc, question.question, { delayMs });
+    const minimumPromptLockMs = delayMs + 2400;
+    const elapsedMs = Date.now() - startedAt;
+    if (elapsedMs < minimumPromptLockMs) {
+      await wait(minimumPromptLockMs - elapsedMs);
+    }
+
+    if (run !== promptRunRef.current) {
+      return;
+    }
+
+    setPromptSpeaking(false);
+    if (!answeredRef.current) {
+      promptRepeatTimer.current = window.setTimeout(() => {
+        if (!answeredRef.current) {
+          void playQuestionPrompt(0);
+        }
+      }, 4200);
+    }
+  };
+
   useEffect(() => {
     clearAdvanceTimer();
+    clearPromptRepeatTimer();
     clearTreatTimer();
+    answeredRef.current = false;
     setShuffleKey((key) => key + 1);
     setSelectedId(null);
     setWrongId(null);
     setLocked(false);
+    setPromptSpeaking(true);
     setCelebrating(false);
     setFeedingShark(false);
     setActiveVideo(null);
-    void playAudioOrSpeak(question.questionAudioSrc, question.question, { delayMs: 1000 });
+    void preloadSharkBiteSound();
+    void playQuestionPrompt(120);
 
     return () => {
       clearAdvanceTimer();
+      clearPromptRepeatTimer();
       clearTreatTimer();
+      promptRunRef.current += 1;
       stopSpokenAudio();
     };
   }, [question]);
 
   const replayQuestion = () => {
     clearAdvanceTimer();
-    void playAudioOrSpeak(question.questionAudioSrc, question.question, { delayMs: 1000 });
+    void playQuestionPrompt(0);
   };
 
   const goPrevious = () => {
@@ -91,6 +146,8 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
       return;
     }
     clearAdvanceTimer();
+    clearPromptRepeatTimer();
+    promptRunRef.current += 1;
     stopSpokenAudio();
     setIndex((current) => Math.max(0, current - 1));
   };
@@ -98,6 +155,8 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
   const goNext = () => {
     requestPortraitLock();
     clearAdvanceTimer();
+    clearPromptRepeatTimer();
+    promptRunRef.current += 1;
     stopSpokenAudio();
     setActiveVideo(null);
     if (index >= questions.length - 1) {
@@ -109,8 +168,12 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
 
   const handleCorrect = async (option: AnswerOption) => {
     requestPortraitLock();
+    answeredRef.current = true;
+    clearPromptRepeatTimer();
+    promptRunRef.current += 1;
     setSelectedId(option.id);
     setLocked(true);
+    setPromptSpeaking(false);
     setCelebrating(true);
     setFeedingShark(true);
     setStars((count) => {
@@ -118,19 +181,15 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
       starsRef.current = next;
       return next;
     });
-    void playSuccessSound();
-    window.setTimeout(() => void playSharkTreatSound(), 520);
     clearTreatTimer();
     treatTimer.current = window.setTimeout(() => {
       setFeedingShark(false);
       setSnackIndex((current) => (current + 1) % sharkSnacks.length);
-    }, 1400);
-    const praiseResult = await playAudioOrSpeak("/assets/audio/praise-great-job.mp3", "Great job! You did it!", { delayMs: 260 });
-    if (praiseResult === "cancelled") {
-      return;
-    }
+    }, 2100);
 
-    const answerResult = await playAudioOrSpeak(question.answerAudioSrc, question.answerSentence, { delayMs: 220 });
+    await playSharkBiteSound();
+    await wait(120);
+    const answerResult = await playAudioOrSpeak(question.answerAudioSrc, question.answerSentence, { delayMs: 0 });
     if (answerResult === "cancelled") {
       return;
     }
@@ -138,23 +197,29 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
     window.setTimeout(() => setActiveVideo(question.videoSrc), 350);
   };
 
-  const handleWrong = async (option: AnswerOption) => {
+  const handleWrong = (option: AnswerOption) => {
     requestPortraitLock();
     setWrongId(option.id);
     void playTryAgainSound();
     window.setTimeout(() => setWrongId(null), 620);
+    clearPromptRepeatTimer();
+    promptRepeatTimer.current = window.setTimeout(() => {
+      if (!answeredRef.current) {
+        void playQuestionPrompt(0);
+      }
+    }, 900);
   };
 
   const selectAnswer = (option: AnswerOption) => {
     requestPortraitLock();
-    if (locked) {
+    if (inputLocked) {
       return;
     }
 
     if (option.id === question.correct.id) {
       void handleCorrect(option);
     } else {
-      void handleWrong(option);
+      handleWrong(option);
     }
   };
 
@@ -174,16 +239,16 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
           className="control-button"
           type="button"
           onClick={goPrevious}
-          disabled={index === 0 || locked}
+          disabled={index === 0 || inputLocked}
         >
           <ChevronLeft aria-hidden="true" />
           <span>Previous</span>
         </button>
-        <button className="control-button repeat-control" type="button" onClick={replayQuestion} disabled={locked}>
+        <button className="control-button repeat-control" type="button" onClick={replayQuestion} disabled={locked || promptSpeaking}>
           <Volume2 aria-hidden="true" />
           <span>Repeat</span>
         </button>
-        <button className="control-button" type="button" onClick={goNext} disabled={locked}>
+        <button className="control-button" type="button" onClick={goNext} disabled={inputLocked}>
           <span>Next</span>
           <ChevronRight aria-hidden="true" />
         </button>
@@ -207,7 +272,7 @@ export function GameScreen({ questions, onFinish }: GameScreenProps) {
               key={answer.id}
               option={answer}
               state={state}
-              disabled={locked}
+              disabled={inputLocked}
               onSelect={selectAnswer}
             />
           );

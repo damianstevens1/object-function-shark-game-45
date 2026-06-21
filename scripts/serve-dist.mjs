@@ -13,6 +13,8 @@ const types = {
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
   ".mp4": "video/mp4"
 };
 
@@ -34,7 +36,16 @@ createServer((request, response) => {
     response.end();
     return;
   }
-  createReadStream(filePath).pipe(response);
+  createReadStream(filePath)
+    .on("error", () => {
+      if (!response.headersSent) {
+        response.statusCode = 404;
+        response.end("Not found");
+      } else {
+        response.end();
+      }
+    })
+    .pipe(response);
 }).listen(port, host, () => {
   console.log(`Serving ${root} at http://${host}:${port}`);
 });
